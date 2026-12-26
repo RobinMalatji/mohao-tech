@@ -327,52 +327,79 @@ export const services: Service[] = [
     title: "IT Support",
     shortTitle: "IT Support",
     summary:
-      "Practical help for the computers, software and day-to-day technology a business already uses.",
-    heading: "IT support for business computers, software and everyday technology",
-    seoTitle: "IT Support Services",
+      "PC builds, desktop and laptop repair, screen replacements, diagnostics and practical upgrades.",
+    heading:
+      "IT support, PC builds and laptop repair for everyday computers",
+    seoTitle: "IT Support, PC Builds and Laptop Repair",
     seoDescription:
-      "Mohao Tech provides IT support for business computers, software, accounts and everyday technology issues. Request help through the contact page.",
+      "Mohao Tech provides IT support, custom PC builds, desktop and laptop repair, screen replacements, diagnostics and hardware upgrades. Request help through the contact page.",
     keywords: [
       "IT support",
       "IT support services",
-      "business IT support",
-      "computer support",
-      "technical support",
+      "PC repair",
+      "laptop repair",
+      "PC builds",
+      "laptop screen replacement",
+      "computer diagnostics",
+      "laptop upgrades",
     ],
     description:
-      "Mohao Tech provides IT support for the technology a business already relies on: computers, software, user accounts and the everyday issues that interrupt work. The aim is to restore a clear, usable setup and to explain what changed.",
+      "Mohao Tech provides IT support for the computers a business or household already relies on, and for machines that need to be built, repaired or upgraded. That includes custom desktop PC builds, desktop PC repair, laptop repair, laptop refurbishment, screen replacements, diagnostics, and the software and account issues that interrupt work. The aim is a clear, usable machine and an explanation of what changed.",
     detail:
-      "IT support covers diagnosis and practical help with devices, operating systems, common business software, email and account access, printers and peripherals, connectivity problems, backups that need checking, and software that will not install or update. Work is scoped from the issue in front of us. This page does not list a public price, a response-time promise or a staff roster. Related software, website or store work can be discussed when the issue sits inside a larger system.",
+      "IT support covers diagnosis first, then the practical repair, upgrade or next step. On hardware that includes custom PC builds, desktop PC repair, laptop repair, laptop refurbishment, screen replacements, RAM and SSD upgrades, battery replacement, keyboard replacement, charging-port work, overheating checks and fan cleaning, and other hardware upgrades that fit the machine. On software that includes operating system reinstalls, virus and malware cleanup, data backup before repair, operating system and application issues, email and account access, printers and peripherals, connectivity problems, and software that will not install or update. Work is scoped from the device and the issue in front of us. This page does not list a public price, a turnaround promise, a warranty or a staff roster. Related software, website or store work can be discussed when the issue sits inside a larger system.",
     audience:
-      "This service is for businesses and teams that need help with computers, software or everyday technology: a device that will not start cleanly, software that fails, an account that cannot be reached, a printer or network problem, or a setup that should be made more reliable. It is also for organisations that want a clear place to request that help.",
+      "This service is for people and teams who need a computer built, fixed or upgraded: a desktop that will not start, a laptop with a cracked screen, a machine that overheats, a battery or keyboard that has failed, a charging port that no longer holds, storage or memory that should be increased, or a used laptop that should be refurbished for further use. It is also for businesses that need help with software, accounts, printers or a setup that should be made more reliable.",
     outcomesIntro:
-      "IT support is requested from the issue itself. A typical request covers diagnosis, the practical fix or next step, and a short explanation of what was done.",
+      "IT support starts with the device and the fault. A typical request covers diagnosis, the repair, build or upgrade that fits, and a short explanation of what was done.",
     capabilities: [
+      "Custom desktop PC builds",
+      "Desktop PC repair",
+      "Laptop repair",
+      "Laptop refurbishment",
+      "Screen replacements",
+      "Diagnostics",
+      "RAM and SSD upgrades",
+      "Battery replacement",
+      "Keyboard replacement",
+      "Charging port repair",
+      "Overheating checks and fan cleaning",
+      "Operating system reinstall",
+      "Virus and malware cleanup",
+      "Data backup before repair",
+      "Hardware upgrades",
       "Computer and laptop troubleshooting",
       "Operating system and software issues",
       "Email and user account access",
       "Printer and peripheral setup",
       "Network and connectivity problems",
       "Software installation and updates",
-      "Backup checks and recovery guidance",
       "Workstation setup for new users",
-      "Advice on keeping devices usable",
     ],
     faqs: [
       {
         question: "What does IT support cover at Mohao Tech?",
         answer:
-          "Help with business computers, software, user accounts, printers, connectivity and everyday technology issues. The work is scoped from the problem you describe. This page does not publish a fixed package list or a public price.",
+          "Custom PC builds, desktop PC repair, laptop repair, laptop refurbishment, screen replacements, diagnostics, RAM and SSD upgrades, battery and keyboard replacement, charging-port work, overheating and fan cleaning, OS reinstalls, virus and malware cleanup, data backup before repair, and everyday software, account, printer and connectivity issues. The work is scoped from the device and the problem you describe. This page does not publish a public price.",
+      },
+      {
+        question: "Do you repair laptops and desktop PCs?",
+        answer:
+          "Yes. Laptop repair and desktop PC repair sit inside IT support, including diagnostics, screen replacements, common hardware faults and upgrades. A used laptop can also be refurbished when that is the practical next step. Describe the machine and the fault on the Contact page so the work can be scoped.",
+      },
+      {
+        question: "Can you build a custom desktop PC?",
+        answer:
+          "Yes. Custom desktop PC builds are part of this service. The build is planned from the work the machine needs to do. Parts, compatibility and the rest of the specification are discussed from the enquiry. This page does not list a fixed parts catalogue or a public price.",
       },
       {
         question: "Who is IT support for?",
         answer:
-          "Businesses and teams that need practical help keeping computers and software usable. That includes a single device problem and a setup that several people share.",
+          "People and teams that need a PC built, a desktop or laptop repaired or upgraded, or practical help keeping computers and software usable. That includes a single device problem and a setup that several people share.",
       },
       {
-        question: "How do I request IT support?",
+        question: "How do I request IT support or a repair?",
         answer:
-          "Use the Contact page, choose IT Support as the service, and describe the device, software or issue. Mohao Tech reviews the enquiry and follows up with a clear next step. Do not send passwords in the first message.",
+          "Use the Contact page, choose IT Support as the service, and describe the device, the fault or the build you have in mind. Mohao Tech reviews the enquiry and follows up with a clear next step. Do not send passwords in the first message.",
       },
       {
         question: "Can IT support sit alongside software or website work?",
@@ -382,17 +409,18 @@ export const services: Service[] = [
     ],
     related: ["software-development", "ecommerce", "seo"],
     requestHelp:
-      "Request IT support from the Contact page. Choose IT Support, describe the device, software or issue, and send the enquiry. Mohao Tech reviews the message and follows up with a clear next step. Do not include passwords in the first message.",
+      "Request IT support, a PC build or a laptop or desktop repair from the Contact page. Choose IT Support, describe the device, the fault or the upgrade, and send the enquiry. Mohao Tech reviews the message and follows up with a clear next step. Do not include passwords in the first message.",
   },
 ];
 
 export const servicesHub = {
-  seoTitle: "Software, Apps, SEO, E-Commerce and IT Support",
+  seoTitle: "Software, Apps, SEO, E-Commerce, IT Support and PC Repair",
   seoDescription:
-    "Mohao Tech services: custom software and websites, Android and iOS apps, digital marketing, search engine optimisation, e-commerce stores, and IT support. Each can stand alone or form part of a wider programme.",
-  heading: "Software, mobile, digital services and IT support for growing businesses.",
+    "Mohao Tech services: custom software and websites, Android and iOS apps, digital marketing, search engine optimisation, e-commerce stores, and IT support including PC builds, desktop and laptop repair. Each can stand alone or form part of a wider programme.",
+  heading:
+    "Software, mobile, digital services, IT support and PC repair for growing businesses.",
   intro:
-    "Mohao Tech focuses on six core services: custom software development (including websites and web applications), Android and iOS apps, digital marketing, search engine optimisation, e-commerce, and IT support. Each can stand alone or form part of a broader digital programme.",
+    "Mohao Tech focuses on six core services: custom software development (including websites and web applications), Android and iOS apps, digital marketing, search engine optimisation, e-commerce, and IT support. IT support includes PC builds, desktop and laptop repair, screen replacements, diagnostics and upgrades. Each can stand alone or form part of a broader digital programme.",
   keywords: [
     "software development services",
     "mobile app development",
@@ -400,12 +428,14 @@ export const servicesHub = {
     "SEO services",
     "e-commerce websites",
     "IT support",
+    "laptop repair",
+    "PC repair",
   ],
   faqs: [
     {
       question: "What services does Mohao Tech provide?",
       answer:
-        "Custom software development, Android and iOS app development, digital marketing, search engine optimisation, e-commerce websites, and IT support. Websites and web applications sit inside software development; online stores sit inside e-commerce.",
+        "Custom software development, Android and iOS app development, digital marketing, search engine optimisation, e-commerce websites, and IT support. IT support includes PC builds, desktop and laptop repair, screen replacements, diagnostics and hardware upgrades. Websites and web applications sit inside software development; online stores sit inside e-commerce.",
     },
     {
       question: "Can more than one service be scoped together?",

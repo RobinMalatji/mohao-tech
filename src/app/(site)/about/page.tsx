@@ -16,7 +16,7 @@ const crumbs = [
 export const metadata: Metadata = buildMetadata({
   title: "About",
   description:
-    "Mohao Tech is a technology company that provides custom software, websites, Android and iOS apps, digital marketing, SEO, e-commerce stores and IT support for businesses.",
+    "Mohao Tech is a technology company that provides custom software, websites, Android and iOS apps, digital marketing, SEO, e-commerce stores and IT support, including PC builds and laptop repair, for businesses.",
   path: "/about",
   keywords: [
     "Mohao Tech",
@@ -106,9 +106,17 @@ export default function AboutPage() {
                 >
                   e-commerce platforms
                 </Link>
+                , and{" "}
+                <Link
+                  href="/services/it-support"
+                  className="text-ink underline decoration-signal/70 underline-offset-4 hover:decoration-signal"
+                >
+                  IT support, PC builds and laptop repair
+                </Link>
                 . Each engagement is scoped around the requirement in front of
-                us — a new product, an existing system that needs attention, or
-                a digital presence that should work harder.
+                us — a new product, an existing system that needs attention, a
+                computer that needs to be built or repaired, or a digital
+                presence that should work harder.
               </p>
               <p>
                 We take a practical approach. Discovery comes first. Then we

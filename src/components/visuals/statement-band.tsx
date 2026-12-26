@@ -23,7 +23,7 @@ const statements = [
     word: "GOALS",
     label: "Our goals",
     tone: "signal" as const,
-    body: "Design, build and improve the systems that support customers, teams and growth — custom software, mobile applications, digital marketing, SEO, e-commerce and IT support.",
+    body: "Design, build and improve the systems that support customers, teams and growth — custom software, mobile applications, digital marketing, SEO, e-commerce, IT support, PC builds and laptop repair.",
   },
 ];
 

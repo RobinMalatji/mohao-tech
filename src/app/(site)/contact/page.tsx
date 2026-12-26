@@ -14,7 +14,7 @@ const crumbs = [
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Contact Mohao Tech to discuss custom software, websites, Android and iOS apps, digital marketing, search engine optimisation, an e-commerce store or IT support.",
+    "Contact Mohao Tech to discuss custom software, websites, Android and iOS apps, digital marketing, search engine optimisation, an e-commerce store, IT support, a PC build or a laptop repair.",
   path: "/contact",
   keywords: [
     "contact Mohao Tech",
@@ -23,6 +23,8 @@ export const metadata: Metadata = buildMetadata({
     "SEO services",
     "e-commerce websites",
     "IT support",
+    "laptop repair",
+    "PC repair",
   ],
 });
 
@@ -36,7 +38,7 @@ export default function ContactPage() {
             <Breadcrumbs items={crumbs} />
             <p className="mt-6 accent-kicker text-muted">Contact</p>
             <h1 className="mt-4 text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">
-              Enquire about software, apps, SEO, e-commerce or IT support.
+              Enquire about software, apps, SEO, e-commerce, IT support or a PC or laptop repair.
             </h1>
             <p className="mt-6 text-base leading-8 text-muted">
               Share a little about the work you have in mind. Tell us the

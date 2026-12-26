@@ -19,8 +19,9 @@ export function Footer() {
           <Logo inverted />
           <p className="mt-6 text-sm leading-7 text-canvas/65">
             Mohao Tech provides custom software, websites, mobile apps, digital
-            marketing, SEO, e-commerce and IT support that help businesses work
-            with greater clarity, reliability and reach.
+            marketing, SEO, e-commerce and IT support, including PC builds and
+            laptop repair, that help businesses work with greater clarity,
+            reliability and reach.
           </p>
         </div>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProductGrid } from "@/components/shop/product-card";
 import { getProducts } from "@/lib/shop/catalogue";
 import { getCurrency } from "@/lib/shop/session";
@@ -20,7 +21,14 @@ export default async function GalleryPage() {
       <h1 className="text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">Laptops</h1>
       <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
         {products.length} sample laptop listings. Open a product to add it to the cart or buy
-        through checkout.
+        through checkout. For a PC build, laptop repair, screen replacement or upgrade, see{" "}
+        <Link
+          href="/services/it-support"
+          className="text-ink underline decoration-signal/70 underline-offset-4 hover:decoration-signal"
+        >
+          IT Support
+        </Link>
+        .
       </p>
       <form action="/shop/search" className="mt-6">
         <label className="sr-only" htmlFor="gallery-search">

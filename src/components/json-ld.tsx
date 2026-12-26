@@ -38,6 +38,9 @@ export function OrganizationJsonLd() {
           ...services.map((service) => service.title),
           "Websites",
           "Web applications",
+          "PC builds",
+          "Laptop repair",
+          "Desktop PC repair",
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",

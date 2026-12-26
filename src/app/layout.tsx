@@ -41,6 +41,9 @@ export const metadata: Metadata = {
     "e-commerce websites",
     "online stores",
     "IT support",
+    "PC repair",
+    "laptop repair",
+    "PC builds",
   ],
   publisher: site.name,
   openGraph: {

@@ -81,4 +81,35 @@ describe("service SEO content", () => {
       seo?.faqs.some((faq) => /guarantee/i.test(faq.question)),
     ).toBe(true);
   });
+
+  it("lists PC builds, laptop repair and related hardware work under IT support", () => {
+    const support = getService("it-support");
+    const copy = [
+      support?.summary,
+      support?.heading,
+      support?.seoTitle,
+      support?.seoDescription,
+      support?.description,
+      support?.detail,
+      ...(support?.capabilities ?? []),
+    ].join("\n");
+
+    expect(copy).toMatch(/custom desktop PC builds/i);
+    expect(copy).toMatch(/desktop PC repair/i);
+    expect(copy).toMatch(/laptop repair/i);
+    expect(copy).toMatch(/laptop refurbishment/i);
+    expect(copy).toMatch(/screen replacements/i);
+    expect(copy).toMatch(/diagnostics/i);
+    expect(copy).toMatch(/RAM and SSD upgrades/i);
+    expect(copy).toMatch(/battery replacement/i);
+    expect(copy).toMatch(/keyboard replacement/i);
+    expect(copy).toMatch(/charging port/i);
+    expect(copy).toMatch(/fan cleaning/i);
+    expect(copy).toMatch(/operating system reinstall/i);
+    expect(copy).toMatch(/virus and malware cleanup/i);
+    expect(copy).toMatch(/data backup before repair/i);
+    expect(copy).not.toMatch(/R\d/);
+    expect(copy).not.toMatch(/\d+\s*(hour|day|week)s?/i);
+    expect(servicesHub.intro).toMatch(/laptop repair/i);
+  });
 });

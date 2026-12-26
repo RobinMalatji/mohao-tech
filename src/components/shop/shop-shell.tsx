@@ -82,7 +82,8 @@ export async function ShopShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[90rem] flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>Mohao Tech laptop shop. Sample listings with prices in ZAR, USD, GBP, and EUR.</p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-5">
+            <Link href="/services/it-support">Laptop repair and IT Support</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             <Link href="/">Mohao Tech studio</Link>

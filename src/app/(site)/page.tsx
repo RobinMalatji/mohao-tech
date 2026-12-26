@@ -28,6 +28,9 @@ export const metadata: Metadata = {
       "SEO services",
       "digital marketing",
       "IT support",
+      "PC repair",
+      "laptop repair",
+      "PC builds",
     ],
   }),
   title: { absolute: homeTitle },
@@ -85,7 +88,8 @@ export default function HomePage() {
             <p className="mt-6 max-w-lg text-base leading-8 text-canvas/65">
               Mohao Tech builds custom software and websites, Android and iOS
               apps, e-commerce stores, and supports digital marketing and search
-              engine optimisation.
+              engine optimisation. IT support covers PC builds, desktop and
+              laptop repair, screen replacements and upgrades.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/contact" variant="inverse" size="lg">
@@ -142,7 +146,7 @@ export default function HomePage() {
               <div>
                 <p className="accent-kicker text-muted">Services</p>
                 <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-                  Software, apps, websites, SEO, e-commerce and IT support
+                  Software, apps, websites, SEO, e-commerce, IT support and PC repair
                 </h2>
               </div>
               <ButtonLink href="/services" variant="secondary">
@@ -161,8 +165,8 @@ export default function HomePage() {
       </section>
 
       <CTASection
-        title="Discuss software, apps, an online store or IT support"
-        body="Tell us about the website, application, e-commerce store, search work or IT support you have in mind. Mohao Tech will review your enquiry and follow up with a clear next step."
+        title="Discuss software, apps, an online store, IT support or a PC repair"
+        body="Tell us about the website, application, e-commerce store, search work, PC build, laptop repair or other IT support you have in mind. Mohao Tech will review your enquiry and follow up with a clear next step."
         primary={{ href: "/contact", label: "Contact Mohao Tech" }}
         secondary={{ href: "/services", label: "Browse digital services" }}
       />
