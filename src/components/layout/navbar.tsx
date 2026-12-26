@@ -10,22 +10,6 @@ import { navigation } from "@/lib/site";
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const tick = () => {
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).format(new Date()),
-      );
-    };
-    tick();
-    const id = window.setInterval(tick, 30_000);
-    return () => window.clearInterval(id);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -38,10 +22,6 @@ export function Navbar() {
     <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <Logo />
-
-        <p className="hidden font-mono text-[0.68rem] tracking-[0.18em] text-muted lg:block">
-          {time || "--:--"}
-        </p>
 
         <nav className="hidden items-center gap-7 text-sm md:flex" aria-label="Primary">
           {navigation.map((item) => {
