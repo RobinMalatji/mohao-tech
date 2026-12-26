@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Everyday 14-inch laptop">
+  <rect width="800" height="500" fill="#eceae3"/>
+  <rect x="168" y="78" width="464" height="292" rx="18" fill="#1a1a1a"/>
+  <rect x="188" y="98" width="424" height="244" rx="8" fill="#2b6cb0"/>
+  <rect x="188" y="98" width="424" height="244" rx="8" fill="url(#g1)" opacity="0.9"/>
+  <rect x="132" y="370" width="536" height="28" rx="8" fill="#2a2a2a"/>
+  <rect x="300" y="378" width="200" height="8" rx="4" fill="#4a4a4a"/>
+  <text x="400" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#3d3c38">Everyday 14-inch laptop</text>
+  <defs>
+    <linearGradient id="g1" x1="188" y1="98" x2="612" y2="342">
+      <stop stop-color="#2ea8ff"/>
+      <stop offset="1" stop-color="#0b3a66"/>
+    </linearGradient>
+  </defs>
+</svg>

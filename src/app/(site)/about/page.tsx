@@ -16,7 +16,7 @@ const crumbs = [
 export const metadata: Metadata = buildMetadata({
   title: "About",
   description:
-    "Mohao Tech is a technology company that provides custom software, websites, Android and iOS apps, digital marketing, SEO and e-commerce stores for businesses.",
+    "Mohao Tech is a technology company that provides custom software, websites, Android and iOS apps, digital marketing, SEO, e-commerce stores and IT support for businesses.",
   path: "/about",
   keywords: [
     "Mohao Tech",

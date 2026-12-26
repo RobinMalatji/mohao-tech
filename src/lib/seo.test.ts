@@ -18,6 +18,7 @@ describe("public SEO URLs", () => {
     expect(urls).toContain("https://mohaotech.com/services/digital-marketing");
     expect(urls).toContain("https://mohaotech.com/services/seo");
     expect(urls).toContain("https://mohaotech.com/services/ecommerce");
+    expect(urls).toContain("https://mohaotech.com/services/it-support");
     expect(urls).toContain("https://mohaotech.com/privacy");
     expect(urls).toContain("https://mohaotech.com/terms");
     expect(urls.some((url) => url.includes("vercel.app"))).toBe(false);

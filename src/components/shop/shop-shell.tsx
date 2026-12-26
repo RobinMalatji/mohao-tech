@@ -23,7 +23,7 @@ export async function ShopShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link href="/shop" className="flex flex-col leading-none">
             <span className="text-[0.68rem] uppercase tracking-[0.22em] text-muted">Mohao</span>
-            <span className="mt-1 text-lg font-semibold tracking-[-0.04em]">Products</span>
+            <span className="mt-1 text-lg font-semibold tracking-[-0.04em]">Laptops</span>
           </Link>
           <form action="/shop/search" className="hidden min-w-0 flex-1 md:block">
             <label className="sr-only" htmlFor="shop-search">
@@ -32,7 +32,7 @@ export async function ShopShell({ children }: { children: React.ReactNode }) {
             <input
               id="shop-search"
               name="q"
-              placeholder="Search products"
+              placeholder="Search laptops"
               className="h-11 w-full rounded-xl border border-line bg-white px-4 text-sm outline-none placeholder:text-muted"
             />
           </form>
@@ -73,15 +73,15 @@ export async function ShopShell({ children }: { children: React.ReactNode }) {
           <CategoryNav categories={categories} />
           <p className="mt-8 px-3 text-xs leading-5 text-muted">
             {yocoReady || ozowReady
-              ? `Pay from the cart with ${[yocoReady ? "Yoco" : null, ozowReady ? "Ozow" : null].filter(Boolean).join(" or ")}, in rand. A payment counts only after that provider confirms it, and the files stay private until then.`
-              : "Yoco and Ozow are not configured on this server, so checkout cannot take a payment. The files stay private."}
+              ? `Pay from checkout with ${[yocoReady ? "Yoco" : null, ozowReady ? "Ozow" : null].filter(Boolean).join(" or ")}, in rand. A payment counts only after that provider confirms it.`
+              : "A payment gateway is not configured on this server, so checkout can reach the payment page but cannot take a payment."}
           </p>
         </aside>
         <div className="min-w-0 flex-1">{children}</div>
       </div>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[90rem] flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>Mohao digital products. Prices are listed in ZAR, USD, GBP, and EUR.</p>
+          <p>Mohao Tech laptop shop. Sample listings with prices in ZAR, USD, GBP, and EUR.</p>
           <div className="flex gap-5">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>

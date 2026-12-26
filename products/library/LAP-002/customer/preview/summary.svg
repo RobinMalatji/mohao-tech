@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Performance 15-inch laptop">
+  <rect width="800" height="500" fill="#eceae3"/>
+  <rect x="148" y="68" width="504" height="312" rx="18" fill="#141414"/>
+  <rect x="170" y="90" width="460" height="260" rx="8" fill="#9a3412"/>
+  <rect x="170" y="90" width="460" height="260" rx="8" fill="url(#g2)" opacity="0.92"/>
+  <rect x="112" y="380" width="576" height="30" rx="8" fill="#242424"/>
+  <rect x="292" y="389" width="216" height="8" rx="4" fill="#4a4a4a"/>
+  <text x="400" y="456" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#3d3c38">Performance 15-inch laptop</text>
+  <defs>
+    <linearGradient id="g2" x1="170" y1="90" x2="630" y2="350">
+      <stop stop-color="#ff6a1a"/>
+      <stop offset="1" stop-color="#5a2208"/>
+    </linearGradient>
+  </defs>
+</svg>

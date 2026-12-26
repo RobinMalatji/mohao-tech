@@ -27,9 +27,7 @@ export async function setCurrency(formData: FormData) {
   redirect(safeNext(formData.get("next")));
 }
 
-export async function addToCart(formData: FormData) {
-  const id = formData.get("id");
-  if (typeof id !== "string") redirect("/shop");
+async function putInCart(id: string) {
   const product = await getProductById(id);
   if (!product) redirect("/shop");
 
@@ -41,7 +39,20 @@ export async function addToCart(formData: FormData) {
     cart.push({ id, qty: 1 });
   }
   await saveCart(cart);
+}
+
+export async function addToCart(formData: FormData) {
+  const id = formData.get("id");
+  if (typeof id !== "string") redirect("/shop");
+  await putInCart(id);
   redirect("/shop/cart");
+}
+
+export async function buyNow(formData: FormData) {
+  const id = formData.get("id");
+  if (typeof id !== "string") redirect("/shop");
+  await putInCart(id);
+  redirect("/shop/checkout");
 }
 
 export async function updateCart(formData: FormData) {

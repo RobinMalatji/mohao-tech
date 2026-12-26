@@ -9,21 +9,37 @@ import { createOzowPayment, ozowReadiness } from "@/lib/shop/ozow";
 import { createYocoCheckout, yocoReadiness } from "@/lib/shop/yoco";
 import { getPublicOrigin } from "@/lib/site";
 
-function cartNotice(code: string): never {
-  redirect(`/shop/cart?notice=${code}`);
+function paymentNotice(code: string): never {
+  redirect(`/shop/checkout/pay?notice=${code}`);
+}
+
+export async function continueToPayment() {
+  const lines = await readCart();
+  if (lines.length === 0) redirect("/shop/cart");
+  redirect("/shop/checkout/pay");
+}
+
+export async function requestPayment() {
+  if (yocoReadiness() === "ready") {
+    await startYocoCheckout();
+  }
+  if (ozowReadiness() === "ready") {
+    await startOzowCheckout();
+  }
+  paymentNotice("gateway-pending");
 }
 
 export async function startYocoCheckout() {
   const readiness = yocoReadiness();
-  if (readiness !== "ready") cartNotice(readiness);
-  if (!isDatabaseConfigured()) cartNotice("database");
+  if (readiness !== "ready") paymentNotice(readiness);
+  if (!isDatabaseConfigured()) paymentNotice("database");
 
   const lines = await readCart();
   const products = (
     await Promise.all(lines.map(async (line) => getProductById(line.id)))
   ).filter((product) => product !== null);
   const quote = quoteZar(lines, products);
-  if (!quote) cartNotice("empty");
+  if (!quote) paymentNotice("empty");
 
   const order = await prisma.order.create({
     data: {
@@ -55,7 +71,7 @@ export async function startYocoCheckout() {
     })),
   });
 
-  if (!checkout) cartNotice("yoco-error");
+  if (!checkout) paymentNotice("yoco-error");
 
   await prisma.order.update({
     where: { id: order.id },
@@ -66,15 +82,15 @@ export async function startYocoCheckout() {
 }
 
 export async function startOzowCheckout() {
-  if (ozowReadiness() !== "ready") cartNotice("missing-ozow");
-  if (!isDatabaseConfigured()) cartNotice("database");
+  if (ozowReadiness() !== "ready") paymentNotice("missing-ozow");
+  if (!isDatabaseConfigured()) paymentNotice("database");
 
   const lines = await readCart();
   const products = (
     await Promise.all(lines.map(async (line) => getProductById(line.id)))
   ).filter((product) => product !== null);
   const quote = quoteZar(lines, products);
-  if (!quote) cartNotice("empty");
+  if (!quote) paymentNotice("empty");
 
   const order = await prisma.order.create({
     data: {
@@ -102,7 +118,7 @@ export async function startOzowCheckout() {
     notifyUrl: `${origin}/api/ozow/notify`,
   });
 
-  if (!payment) cartNotice("ozow-error");
+  if (!payment) paymentNotice("ozow-error");
 
   await prisma.order.update({
     where: { id: order.id },

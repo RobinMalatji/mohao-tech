@@ -27,13 +27,17 @@ export default async function CheckoutReturnPage({
 
   const paid = order.status === "PAID";
   const downloads = paid
-    ? await Promise.all(
-        [...new Map(order.items.map((item) => [item.productId, item])).values()].map(async (item) => ({
-          id: item.productId,
-          name: item.name,
-          ready: await packExists(item.productId),
-        })),
-      )
+    ? (
+        await Promise.all(
+          [...new Map(order.items.map((item) => [item.productId, item])).values()].map(
+            async (item) => ({
+              id: item.productId,
+              name: item.name,
+              ready: await packExists(item.productId),
+            }),
+          ),
+        )
+      ).filter((item) => item.ready)
     : [];
   const heading = paid
     ? "Payment confirmed"
@@ -43,8 +47,10 @@ export default async function CheckoutReturnPage({
         ? "Payment failed"
         : "Waiting for confirmation";
   const detail = paid
-    ? "The payment is confirmed. Download each file below. This page keeps the links."
-    : "Returning from Yoco or Ozow does not mark an order paid. The charge is confirmed only by their notice, and the files stay private until then.";
+    ? downloads.length > 0
+      ? "The payment is confirmed. Download each file below. This page keeps the links."
+      : "The payment is confirmed. This order is for physical products. Fulfilment is arranged after payment is confirmed."
+    : "Returning from Yoco or Ozow does not mark an order paid. The charge is confirmed only by their notice.";
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
@@ -87,8 +93,8 @@ export default async function CheckoutReturnPage({
         </div>
       ) : null}
       <p className="mt-4 text-sm text-muted">Order {order.id}</p>
-      <Link href="/shop/cart" className="mt-8 inline-block text-sm underline underline-offset-4">
-        Back to the cart
+      <Link href="/shop" className="mt-8 inline-block text-sm underline underline-offset-4">
+        Back to the shop
       </Link>
     </main>
   );

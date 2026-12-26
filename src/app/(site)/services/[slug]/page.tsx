@@ -101,6 +101,19 @@ export default async function ServicePage({
                 {service.audience}
               </p>
             </div>
+            {service.requestHelp ? (
+              <div>
+                <h2 className="text-2xl font-semibold tracking-[-0.03em]">
+                  How to request help
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+                  {service.requestHelp}
+                </p>
+                <div className="mt-6">
+                  <ButtonLink href="/contact">Open the contact page</ButtonLink>
+                </div>
+              </div>
+            ) : null}
           </div>
           <div className="rounded-[1.6rem] border border-line p-6 sm:p-8">
             <h2 className="text-lg font-semibold tracking-[-0.03em]">

@@ -101,8 +101,8 @@ export default async function ShopOrderPage({
 
       <p className="text-sm text-muted">
         {order.status === "PAID"
-          ? "This payment is confirmed, so the customer can download the pack from the confirmation page."
-          : "The customer cannot download these files until Yoco or Ozow confirms the payment."}
+          ? "This payment is confirmed. Digital packs, if any, can be downloaded from the confirmation page. Laptop orders are physical products."
+          : "The order stays unpaid until Yoco or Ozow confirms the payment."}
       </p>
     </div>
   );

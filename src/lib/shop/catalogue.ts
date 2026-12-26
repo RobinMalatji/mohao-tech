@@ -1,11 +1,12 @@
 import { cache } from "react";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { isDatabaseConfigured, prisma } from "@/lib/db";
 import {
   mergeCatalogue,
   type CatalogueRecord,
 } from "@/lib/shop/catalogue-edit";
+import { laptopProductIds, laptopProducts } from "@/lib/shop/laptops";
 import { currencies, type Currency } from "@/lib/shop/money";
 
 export type ShopProduct = {
@@ -43,19 +44,7 @@ const libraryRoot = path.join(process.cwd(), "products", "library");
 const idPattern = /^[A-Z]{2,4}-\d{3}$/;
 
 export async function readFileProducts(): Promise<ShopProduct[]> {
-  const entries = await readdir(libraryRoot);
-  const ids = entries.filter((name) => idPattern.test(name));
-  const products = await Promise.all(
-    ids.map(async (id) => {
-      const raw = await readFile(
-        path.join(libraryRoot, id, "internal", "meta.json"),
-        "utf8",
-      );
-      return JSON.parse(raw) as ShopProduct;
-    }),
-  );
-
-  return products.sort((a, b) => a.id.localeCompare(b.id));
+  return laptopProducts.map((product) => ({ ...product }));
 }
 
 async function readCatalogueRows(): Promise<CatalogueRecord[]> {
@@ -71,7 +60,11 @@ async function readCatalogueRows(): Promise<CatalogueRecord[]> {
 
 export const getProducts = cache(async (): Promise<ShopProduct[]> => {
   const [files, rows] = await Promise.all([readFileProducts(), readCatalogueRows()]);
-  return mergeCatalogue(files, rows);
+  const allowed = new Set<string>(laptopProductIds);
+  return mergeCatalogue(
+    files,
+    rows.filter((row) => allowed.has(row.id)),
+  ).filter((product) => allowed.has(product.id));
 });
 
 export async function getProductBySlug(slug: string) {
@@ -101,18 +94,7 @@ export async function getCategories(): Promise<ShopCategory[]> {
     }
   }
 
-  const order = [
-    "personal-finance",
-    "design-templates",
-    "notion-systems",
-    "analytics-dashboards",
-    "guides",
-    "ai-prompt-packs",
-    "cv-kits",
-    "ecommerce-kits",
-    "courses",
-    "developer-products",
-  ];
+  const order = ["laptops"];
 
   return [...categories.values()].sort(
     (a, b) => order.indexOf(a.slug) - order.indexOf(b.slug),
@@ -147,14 +129,18 @@ export async function searchProducts(query: string) {
 export async function getIncludedFiles(id: string): Promise<IncludedFile[]> {
   if (!idPattern.test(id)) return [];
 
-  const raw = await readFile(
-    path.join(libraryRoot, id, "customer", "manifest.json"),
-    "utf8",
-  );
-  const manifest = JSON.parse(raw) as { files?: IncludedFile[] };
-  return (manifest.files ?? []).filter(
-    (file) => !file.path.startsWith("preview/"),
-  );
+  try {
+    const raw = await readFile(
+      path.join(libraryRoot, id, "customer", "manifest.json"),
+      "utf8",
+    );
+    const manifest = JSON.parse(raw) as { files?: IncludedFile[] };
+    return (manifest.files ?? []).filter(
+      (file) => !file.path.startsWith("preview/"),
+    );
+  } catch {
+    return [];
+  }
 }
 
 export function coverPath(id: string) {

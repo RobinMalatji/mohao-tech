@@ -25,4 +25,5 @@ export const licenceLabel: Record<string, string> = {
   personal: "Personal use",
   "commercial-single": "One commercial project",
   "developer-project": "One developer project",
+  hardware: "Physical product",
 };

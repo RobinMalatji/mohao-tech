@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { startOzowCheckout, startYocoCheckout } from "@/actions/checkout";
 import { updateCart } from "@/actions/shop";
-import { getProductById } from "@/lib/shop/catalogue";
+import { loadCartView } from "@/lib/shop/cart-view";
 import { formatPrice } from "@/lib/shop/money";
-import { ozowReadiness } from "@/lib/shop/ozow";
-import { quoteZar } from "@/lib/shop/quote";
-import { getCurrency, readCart } from "@/lib/shop/session";
-import { yocoReadiness } from "@/lib/shop/yoco";
 
 export const dynamic = "force-dynamic";
 
@@ -16,46 +11,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const notices: Record<string, string> = {
-  "missing-key": "Yoco is not configured on this server, so nothing was charged.",
-  "missing-webhook":
-    "The Yoco webhook secret is not set, so checkout stayed closed. Nothing was charged.",
-  database: "The order could not be saved, so checkout did not start.",
-  "yoco-error": "Yoco did not open a checkout. Nothing was charged.",
-  "missing-ozow": "Ozow is not configured on this server, so nothing was charged.",
-  "ozow-error": "Ozow did not open a payment page. Nothing was charged.",
-  empty: "The cart has no chargeable products.",
-};
-
-export default async function CartPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ notice?: string }>;
-}) {
-  const [{ notice }, lines, currency] = await Promise.all([
-    searchParams,
-    readCart(),
-    getCurrency(),
-  ]);
-  const items = (
-    await Promise.all(
-      lines.map(async (line) => {
-        const product = await getProductById(line.id);
-        return product ? { product, qty: line.qty } : null;
-      }),
-    )
-  ).filter((item) => item !== null);
-  const total = items.reduce(
-    (sum, item) => sum + item.product.prices[currency] * item.qty,
-    0,
-  );
-  const quote = quoteZar(
-    items.map((item) => ({ id: item.product.id, qty: item.qty })),
-    items.map((item) => item.product),
-  );
-  const readiness = yocoReadiness();
-  const ozow = ozowReadiness();
-  const noticeText = notice ? notices[notice] : undefined;
+export default async function CartPage() {
+  const { items, currency, total, quote } = await loadCartView();
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
@@ -119,57 +76,19 @@ export default async function CartPage({
               Checkout charges {formatPrice(quote.amountCents, "ZAR")}, the listed rand price.
             </p>
           ) : null}
-          {noticeText ? <p className="mt-6 text-sm text-ink">{noticeText}</p> : null}
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="border border-line bg-surface p-6">
-              <h2 className="text-lg font-semibold tracking-[-0.03em]">Pay with Yoco</h2>
-              {readiness === "ready" && quote ? (
-                <>
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    Card payment on Yoco for {formatPrice(quote.amountCents, "ZAR")}. The
-                    order is paid only after Yoco confirms it.
-                  </p>
-                  <form action={startYocoCheckout} className="mt-6">
-                    <button
-                      type="submit"
-                      className="btn btn-primary min-h-12 rounded-full px-6 text-sm font-medium"
-                    >
-                      Pay {formatPrice(quote.amountCents, "ZAR")} with Yoco
-                    </button>
-                  </form>
-                </>
-              ) : (
-                <p className="mt-3 text-sm leading-7 text-muted">
-                  {readiness === "missing-webhook"
-                    ? "The Yoco webhook secret is not set, so card checkout stays closed."
-                    : "The Yoco secret key is not set, so this cart cannot charge a card."}
-                </p>
-              )}
-            </div>
-            <div className="border border-line bg-surface p-6">
-              <h2 className="text-lg font-semibold tracking-[-0.03em]">Pay with Ozow</h2>
-              {ozow === "ready" && quote ? (
-                <>
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    Instant EFT on Ozow for {formatPrice(quote.amountCents, "ZAR")}. Coming
-                    back from Ozow does not mark the order paid. Ozow must confirm the amount.
-                  </p>
-                  <form action={startOzowCheckout} className="mt-6">
-                    <button
-                      type="submit"
-                      className="btn btn-primary min-h-12 rounded-full px-6 text-sm font-medium"
-                    >
-                      Pay {formatPrice(quote.amountCents, "ZAR")} with Ozow
-                    </button>
-                  </form>
-                </>
-              ) : (
-                <p className="mt-3 text-sm leading-7 text-muted">
-                  Ozow needs a site code, API key, and private key on this server before
-                  this cart can open a bank payment. Nothing is charged until then.
-                </p>
-              )}
-            </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/shop/checkout"
+              className="btn btn-primary inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-medium"
+            >
+              Checkout
+            </Link>
+            <Link
+              href="/shop"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-line px-6 text-sm"
+            >
+              Continue shopping
+            </Link>
           </div>
         </>
       )}

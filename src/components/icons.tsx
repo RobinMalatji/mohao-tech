@@ -69,12 +69,28 @@ export function CommerceIcon(props: IconProps) {
   );
 }
 
+export function SupportIcon(props: IconProps) {
+  return (
+    <Frame {...props}>
+      <path
+        d="M8 17.5V15a8 8 0 0 1 16 0v2.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <rect x="5.5" y="15.5" width="5" height="8" rx="1.6" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="21.5" y="15.5" width="5" height="8" rx="1.6" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M16 25h3.2A2.3 2.3 0 0 0 21.5 22.7V21" stroke="currentColor" strokeWidth="1.4" />
+    </Frame>
+  );
+}
+
 const icons: Record<ServiceKey, (props: IconProps) => ReactNode> = {
   "software-development": SoftwareIcon,
   "mobile-apps": MobileIcon,
   "digital-marketing": MarketingIcon,
   seo: SeoIcon,
   ecommerce: CommerceIcon,
+  "it-support": SupportIcon,
 };
 
 export function ServiceIcon({

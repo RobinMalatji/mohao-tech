@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { CTASection } from "@/components/cta-section";
 import { HeroVisual } from "@/components/hero-visual";
@@ -28,6 +27,7 @@ export const metadata: Metadata = {
       "e-commerce websites",
       "SEO services",
       "digital marketing",
+      "IT support",
     ],
   }),
   title: { absolute: homeTitle },
@@ -83,42 +83,9 @@ export default function HomePage() {
               Software, mobile apps and digital services for businesses.
             </h1>
             <p className="mt-6 max-w-lg text-base leading-8 text-canvas/65">
-              Mohao Tech builds{" "}
-              <Link
-                href="/services/software-development"
-                className="text-canvas underline decoration-signal/70 underline-offset-4 hover:decoration-signal"
-              >
-                custom software and websites
-              </Link>
-              ,{" "}
-              <Link
-                href="/services/mobile-apps"
-                className="text-canvas underline decoration-signal/70 underline-offset-4 hover:decoration-signal"
-              >
-                Android and iOS apps
-              </Link>
-              ,{" "}
-              <Link
-                href="/services/ecommerce"
-                className="text-canvas underline decoration-signal/70 underline-offset-4 hover:decoration-signal"
-              >
-                e-commerce stores
-              </Link>
-              , and supports{" "}
-              <Link
-                href="/services/digital-marketing"
-                className="text-canvas underline decoration-ember/70 underline-offset-4 hover:decoration-ember"
-              >
-                digital marketing
-              </Link>{" "}
-              and{" "}
-              <Link
-                href="/services/seo"
-                className="text-canvas underline decoration-ember/70 underline-offset-4 hover:decoration-ember"
-              >
-                search engine optimisation
-              </Link>
-              .
+              Mohao Tech builds custom software and websites, Android and iOS
+              apps, e-commerce stores, and supports digital marketing and search
+              engine optimisation.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/contact" variant="inverse" size="lg">
@@ -175,7 +142,7 @@ export default function HomePage() {
               <div>
                 <p className="accent-kicker text-muted">Services</p>
                 <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-                  Software, apps, websites, SEO and e-commerce
+                  Software, apps, websites, SEO, e-commerce and IT support
                 </h2>
               </div>
               <ButtonLink href="/services" variant="secondary">
@@ -194,8 +161,8 @@ export default function HomePage() {
       </section>
 
       <CTASection
-        title="Discuss software, apps or an online store"
-        body="Tell us about the website, application, e-commerce store or search work you have in mind. Mohao Tech will review your enquiry and follow up with a clear next step."
+        title="Discuss software, apps, an online store or IT support"
+        body="Tell us about the website, application, e-commerce store, search work or IT support you have in mind. Mohao Tech will review your enquiry and follow up with a clear next step."
         primary={{ href: "/contact", label: "Contact Mohao Tech" }}
         secondary={{ href: "/services", label: "Browse digital services" }}
       />

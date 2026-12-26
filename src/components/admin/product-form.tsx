@@ -31,7 +31,7 @@ export function ProductForm({
         <input
           name="slug"
           defaultValue={product?.slug ?? ""}
-          placeholder="household-monthly-budget"
+          placeholder="everyday-14-laptop"
           className={`${field} mt-2`}
         />
       </label>
@@ -39,7 +39,7 @@ export function ProductForm({
         Category
         <select
           name="categorySlug"
-          defaultValue={product?.categorySlug ?? "personal-finance"}
+          defaultValue={product?.categorySlug ?? "laptops"}
           className={`${field} mt-2`}
         >
           {shopCategories.map((category) => (
@@ -73,7 +73,7 @@ export function ProductForm({
         Type
         <input
           name="productType"
-          defaultValue={product?.productType ?? "Digital download"}
+          defaultValue={product?.productType ?? "Laptop computer"}
           className={`${field} mt-2`}
         />
       </label>

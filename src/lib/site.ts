@@ -44,7 +44,7 @@ export const site = {
   alternateName: "mohaotech",
   tagline: "Technology. Digital Solutions. Business Growth.",
   description:
-    "Mohao Tech provides custom software development, websites, Android and iOS apps, digital marketing, search engine optimisation and e-commerce stores that help businesses grow with modern technology.",
+    "Mohao Tech provides custom software development, websites, Android and iOS apps, digital marketing, search engine optimisation, e-commerce stores and IT support that help businesses grow with modern technology.",
   url: resolveSiteUrl(),
   canonicalUrl: canonicalSiteUrl,
 } as const;
@@ -68,6 +68,7 @@ export const serviceKeys = [
   "digital-marketing",
   "seo",
   "ecommerce",
+  "it-support",
 ] as const;
 
 export type ServiceKey = (typeof serviceKeys)[number];

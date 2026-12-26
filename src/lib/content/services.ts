@@ -21,6 +21,7 @@ export type Service = {
   capabilities: string[];
   faqs: ServiceFaq[];
   related: ServiceKey[];
+  requestHelp?: string;
 };
 
 export const services: Service[] = [
@@ -82,7 +83,7 @@ export const services: Service[] = [
           "Yes. Capabilities include API development, database-driven applications, system integrations, maintenance and optimisation. Existing systems are treated as part of the landscape, not something to ignore.",
       },
     ],
-    related: ["mobile-apps", "ecommerce", "seo"],
+    related: ["mobile-apps", "ecommerce", "it-support"],
   },
   {
     slug: "mobile-apps",
@@ -319,29 +320,92 @@ export const services: Service[] = [
           "Search engine optimisation is a related service for structure, content and technical health. Digital marketing covers campaigns and presence around the store. Neither is a promise of a ranking or a sales figure.",
       },
     ],
-    related: ["software-development", "digital-marketing", "seo"],
+    related: ["software-development", "digital-marketing", "it-support"],
+  },
+  {
+    slug: "it-support",
+    title: "IT Support",
+    shortTitle: "IT Support",
+    summary:
+      "Practical help for the computers, software and day-to-day technology a business already uses.",
+    heading: "IT support for business computers, software and everyday technology",
+    seoTitle: "IT Support Services",
+    seoDescription:
+      "Mohao Tech provides IT support for business computers, software, accounts and everyday technology issues. Request help through the contact page.",
+    keywords: [
+      "IT support",
+      "IT support services",
+      "business IT support",
+      "computer support",
+      "technical support",
+    ],
+    description:
+      "Mohao Tech provides IT support for the technology a business already relies on: computers, software, user accounts and the everyday issues that interrupt work. The aim is to restore a clear, usable setup and to explain what changed.",
+    detail:
+      "IT support covers diagnosis and practical help with devices, operating systems, common business software, email and account access, printers and peripherals, connectivity problems, backups that need checking, and software that will not install or update. Work is scoped from the issue in front of us. This page does not list a public price, a response-time promise or a staff roster. Related software, website or store work can be discussed when the issue sits inside a larger system.",
+    audience:
+      "This service is for businesses and teams that need help with computers, software or everyday technology: a device that will not start cleanly, software that fails, an account that cannot be reached, a printer or network problem, or a setup that should be made more reliable. It is also for organisations that want a clear place to request that help.",
+    outcomesIntro:
+      "IT support is requested from the issue itself. A typical request covers diagnosis, the practical fix or next step, and a short explanation of what was done.",
+    capabilities: [
+      "Computer and laptop troubleshooting",
+      "Operating system and software issues",
+      "Email and user account access",
+      "Printer and peripheral setup",
+      "Network and connectivity problems",
+      "Software installation and updates",
+      "Backup checks and recovery guidance",
+      "Workstation setup for new users",
+      "Advice on keeping devices usable",
+    ],
+    faqs: [
+      {
+        question: "What does IT support cover at Mohao Tech?",
+        answer:
+          "Help with business computers, software, user accounts, printers, connectivity and everyday technology issues. The work is scoped from the problem you describe. This page does not publish a fixed package list or a public price.",
+      },
+      {
+        question: "Who is IT support for?",
+        answer:
+          "Businesses and teams that need practical help keeping computers and software usable. That includes a single device problem and a setup that several people share.",
+      },
+      {
+        question: "How do I request IT support?",
+        answer:
+          "Use the Contact page, choose IT Support as the service, and describe the device, software or issue. Mohao Tech reviews the enquiry and follows up with a clear next step. Do not send passwords in the first message.",
+      },
+      {
+        question: "Can IT support sit alongside software or website work?",
+        answer:
+          "Yes. Custom software, websites and e-commerce stores are separate services. If the issue is part of a larger system, those services can be discussed from the same enquiry.",
+      },
+    ],
+    related: ["software-development", "ecommerce", "seo"],
+    requestHelp:
+      "Request IT support from the Contact page. Choose IT Support, describe the device, software or issue, and send the enquiry. Mohao Tech reviews the message and follows up with a clear next step. Do not include passwords in the first message.",
   },
 ];
 
 export const servicesHub = {
-  seoTitle: "Software, Apps, SEO and E-Commerce",
+  seoTitle: "Software, Apps, SEO, E-Commerce and IT Support",
   seoDescription:
-    "Mohao Tech services: custom software and websites, Android and iOS apps, digital marketing, search engine optimisation, and e-commerce stores. Each can stand alone or form part of a wider programme.",
-  heading: "Software, mobile and digital services for growing businesses.",
+    "Mohao Tech services: custom software and websites, Android and iOS apps, digital marketing, search engine optimisation, e-commerce stores, and IT support. Each can stand alone or form part of a wider programme.",
+  heading: "Software, mobile, digital services and IT support for growing businesses.",
   intro:
-    "Mohao Tech focuses on five core services: custom software development (including websites and web applications), Android and iOS apps, digital marketing, search engine optimisation, and e-commerce. Each can stand alone or form part of a broader digital programme.",
+    "Mohao Tech focuses on six core services: custom software development (including websites and web applications), Android and iOS apps, digital marketing, search engine optimisation, e-commerce, and IT support. Each can stand alone or form part of a broader digital programme.",
   keywords: [
     "software development services",
     "mobile app development",
     "digital marketing",
     "SEO services",
     "e-commerce websites",
+    "IT support",
   ],
   faqs: [
     {
       question: "What services does Mohao Tech provide?",
       answer:
-        "Custom software development, Android and iOS app development, digital marketing, search engine optimisation, and e-commerce websites. Websites and web applications sit inside software development; online stores sit inside e-commerce.",
+        "Custom software development, Android and iOS app development, digital marketing, search engine optimisation, e-commerce websites, and IT support. Websites and web applications sit inside software development; online stores sit inside e-commerce.",
     },
     {
       question: "Can more than one service be scoped together?",

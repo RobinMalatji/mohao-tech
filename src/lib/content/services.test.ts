@@ -37,6 +37,7 @@ describe("service SEO content", () => {
       "digital-marketing",
       "seo",
       "ecommerce",
+      "it-support",
     ]);
     expect(new Set(services.map((service) => service.seoTitle)).size).toBe(
       services.length,
