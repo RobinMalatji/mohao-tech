@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 
 export function CTASection({
   title = "Let’s build something great",
@@ -43,6 +44,7 @@ export function CTASection({
               <ButtonLink href={secondary.href} variant="inverseSecondary">
                 {secondary.label}
               </ButtonLink>
+              <WhatsAppLink variant="inverseSecondary" />
             </div>
           </div>
         </div>

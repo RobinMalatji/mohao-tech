@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { WhatsAppFloat } from "@/components/whatsapp-link";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -12,10 +13,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <Navbar />
-      <main id="content" className="flex-1">
+      <main id="content" className="flex-1 pb-20">
         {children}
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }

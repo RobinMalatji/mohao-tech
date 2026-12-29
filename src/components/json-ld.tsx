@@ -28,6 +28,14 @@ export function OrganizationJsonLd() {
         alternateName: [site.alternateName, "MohaoTech"],
         url: canonicalSiteUrl,
         description: site.description,
+        telephone: site.whatsapp.e164,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: site.whatsapp.e164,
+          contactType: "customer support",
+          areaServed: "ZA",
+          availableLanguage: "en",
+        },
         logo: {
           "@type": "ImageObject",
           url: `${canonicalSiteUrl}/apple-icon`,

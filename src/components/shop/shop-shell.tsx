@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CategoryNav } from "@/components/shop/category-nav";
 import { CurrencySwitch } from "@/components/shop/currency-switch";
+import { WhatsAppFloat } from "@/components/whatsapp-link";
+import { site, whatsappHref } from "@/lib/site";
 import { getCategories } from "@/lib/shop/catalogue";
 import { getCurrency, readCart } from "@/lib/shop/session";
 import { ozowReadiness } from "@/lib/shop/ozow";
@@ -77,12 +79,15 @@ export async function ShopShell({ children }: { children: React.ReactNode }) {
               : "A payment gateway is not configured on this server, so checkout can reach the payment page but cannot take a payment."}
           </p>
         </aside>
-        <div className="min-w-0 flex-1">{children}</div>
+        <div className="min-w-0 flex-1 pb-20">{children}</div>
       </div>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[90rem] flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>Mohao Tech laptop shop. Sample listings with prices in ZAR, USD, GBP, and EUR.</p>
           <div className="flex flex-wrap gap-5">
+            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+              WhatsApp {site.whatsapp.display}
+            </a>
             <Link href="/services/it-support">Laptop repair and IT Support</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
@@ -90,6 +95,7 @@ export async function ShopShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+      <WhatsAppFloat />
     </div>
   );
 }

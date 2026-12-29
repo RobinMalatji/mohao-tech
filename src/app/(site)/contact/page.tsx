@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactForm } from "@/components/contact-form";
 import { BreadcrumbJsonLd } from "@/components/json-ld";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 import { services } from "@/lib/content/services";
 import { buildMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 const crumbs = [
   { name: "Mohao Tech", path: "/" },
@@ -14,7 +16,7 @@ const crumbs = [
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Contact Mohao Tech to discuss custom software, websites, Android and iOS apps, digital marketing, search engine optimisation, an e-commerce store, IT support, a PC build or a laptop repair.",
+    "Contact Mohao Tech on WhatsApp at 067 108 0097, or use the enquiry form, to discuss custom software, websites, Android and iOS apps, digital marketing, SEO, e-commerce, IT support, a PC build or a laptop repair.",
   path: "/contact",
   keywords: [
     "contact Mohao Tech",
@@ -44,6 +46,16 @@ export default function ContactPage() {
               Share a little about the work you have in mind. Tell us the
               service you need and we will review the enquiry.
             </p>
+            <div className="mt-8 rounded-[1.4rem] border border-line bg-canvas/50 p-5">
+              <h2 className="text-sm font-semibold tracking-[-0.02em]">
+                Enquire on WhatsApp
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-muted">
+                Message Mohao Tech on WhatsApp at {site.whatsapp.display} if you
+                would like to enquire about a project, IT support or a repair.
+              </p>
+              <WhatsAppLink className="mt-4" />
+            </div>
             <p className="mt-6 text-sm leading-7 text-muted">
               Required fields are name, email, service and message. Phone and
               company details are optional and help us prepare a more useful

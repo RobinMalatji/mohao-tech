@@ -47,7 +47,18 @@ export const site = {
     "Mohao Tech provides custom software development, websites, Android and iOS apps, digital marketing, search engine optimisation, e-commerce stores and IT support, including PC builds, desktop and laptop repair, that help businesses grow with modern technology.",
   url: resolveSiteUrl(),
   canonicalUrl: canonicalSiteUrl,
+  whatsapp: {
+    display: "067 108 0097",
+    local: "0671080097",
+    e164: "+27671080097",
+    href: "https://wa.me/27671080097",
+    enquiryMessage: "Hello Mohao Tech, I would like to enquire.",
+  },
 } as const;
+
+export function whatsappHref(message: string = site.whatsapp.enquiryMessage) {
+  return `${site.whatsapp.href}?text=${encodeURIComponent(message)}`;
+}
 
 export const navigation = [
   { href: "/", label: "Home" },

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { services } from "@/lib/content/services";
-import { legalLinks, navigation } from "@/lib/site";
+import { legalLinks, navigation, site, whatsappHref } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -22,6 +22,17 @@ export function Footer() {
             marketing, SEO, e-commerce and IT support, including PC builds and
             laptop repair, that help businesses work with greater clarity,
             reliability and reach.
+          </p>
+          <p className="mt-6 text-sm leading-7 text-canvas/65">
+            Enquire on WhatsApp:{" "}
+            <a
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-canvas underline decoration-canvas/40 underline-offset-4 hover:decoration-canvas"
+            >
+              {site.whatsapp.display}
+            </a>
           </p>
         </div>
 
